@@ -1,0 +1,237 @@
+/* SaxoLearn — Animaciones globales elegantes */
+
+/* ═══ Keyframes ═══ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmerGold {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 146, 42, 0); }
+  50% { box-shadow: 0 0 20px 2px rgba(200, 146, 42, 0.15); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* ═══ Utility classes ═══ */
+.anim-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+
+.anim-fade-up {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.anim-fade-scale {
+  animation: fadeInScale 0.4s ease-out both;
+}
+
+/* Staggered children — add class to parent */
+.stagger-children > * {
+  animation: fadeInUp 0.45s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0.03s; }
+.stagger-children > *:nth-child(2) { animation-delay: 0.07s; }
+.stagger-children > *:nth-child(3) { animation-delay: 0.11s; }
+.stagger-children > *:nth-child(4) { animation-delay: 0.15s; }
+.stagger-children > *:nth-child(5) { animation-delay: 0.19s; }
+.stagger-children > *:nth-child(6) { animation-delay: 0.23s; }
+.stagger-children > *:nth-child(7) { animation-delay: 0.27s; }
+.stagger-children > *:nth-child(8) { animation-delay: 0.31s; }
+.stagger-children > *:nth-child(9) { animation-delay: 0.35s; }
+.stagger-children > *:nth-child(10) { animation-delay: 0.39s; }
+.stagger-children > *:nth-child(11) { animation-delay: 0.43s; }
+
+/* ═══ Global transitions ═══ */
+input, textarea, select, button {
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, opacity 0.25s ease;
+}
+
+/* Input focus glow */
+input:focus, textarea:focus, select:focus {
+  border-color: #c8922a !important;
+  box-shadow: 0 0 0 3px rgba(200, 146, 42, 0.12), 0 0 16px rgba(200, 146, 42, 0.06);
+  outline: none;
+}
+
+/* ═══ Card hover effects ═══ */
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), 
+              box-shadow 0.3s ease,
+              border-color 0.3s ease,
+              background 0.25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(200, 146, 42, 0.15);
+}
+
+/* ═══ Button effects ═══ */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(232, 185, 74, 0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn-primary:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* ═══ Progress bar ═══ */
+.progress-bar-fill {
+  animation: progressFill 1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.3s;
+}
+
+/* ═══ Glassmorphism navbar ═══ */
+.glass-nav {
+  background: rgba(13, 13, 30, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border-bottom: 1px solid rgba(30, 30, 56, 0.6) !important;
+}
+
+/* ═══ Tab transitions ═══ */
+.tab-indicator {
+  transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tab-content {
+  animation: fadeIn 0.35s ease-out;
+}
+
+/* ═══ Toast notification ═══ */
+.toast-enter {
+  animation: fadeInDown 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ═══ Lesson card completed checkmark ═══ */
+.check-pulse {
+  animation: pulseGlow 2.5s ease-in-out infinite;
+}
+
+/* ═══ Floating saxophone icon ═══ */
+.sax-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ═══ Background ambient glow ═══ */
+.ambient-glow {
+  position: fixed;
+  top: -30%;
+  left: -10%;
+  width: 50%;
+  height: 60%;
+  background: radial-gradient(ellipse, rgba(200, 146, 42, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.ambient-glow-2 {
+  position: fixed;
+  bottom: -20%;
+  right: -10%;
+  width: 45%;
+  height: 55%;
+  background: radial-gradient(ellipse, rgba(26, 56, 136, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathe 10s ease-in-out infinite;
+  animation-delay: 3s;
+}
+
+/* ═══ Scrollbar styling ═══ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e1e38;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a50;
+}
+
+/* ═══ Selection color ═══ */
+::selection {
+  background: rgba(200, 146, 42, 0.3);
+  color: #ede8d8;
+}
+
+/* ═══ Smooth page transitions ═══ */
+.page-enter {
+  animation: fadeInUp 0.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ═══ Tooltip-style hover info ═══ */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
